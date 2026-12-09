@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ScopeSpark – vague requests into clear briefs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#fff;--cd:#fff;--sf:#F3F6FA;--tx:#111827;--mu:#566174;--bd:#E1E6EE;--ac:#111827;--g:#E3F6EA;--gt:#157347;--y:#FFF1C1;--yt:#7A5600;--r:#FDE6E3;--rt:#B3322B;--in:#fff;--ft:#F3F5F9;--dot:#D9DFE8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0D1117;--cd:#151B24;--sf:#1B2330;--tx:#E8EDF3;--mu:#9AA7B8;--bd:#263140;--ac:#F5C542;--g:#0F3322;--gt:#6FE3A5;--y:#3A2F0E;--yt:#FFD66B;--r:#3A1B19;--rt:#FF9D96;--in:#0D1117;--ft:#0A0E13;--dot:#1E2733;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:focus-visible{outline:3px solid #F5B301;outline-offset:2px}
+.hero{background:var(--bg);border-bottom:1px solid var(--bd);padding:18px 16px 56px}.hw{max-width:1100px;margin:0 auto}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 23px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.5px;color:var(--tx)}
+.tg{display:flex;border:1.5px solid var(--bd);border-radius:99px;padding:3px;gap:2px;background:var(--cd)}
+.tg button{background:transparent;border:0;color:var(--mu);padding:6px 14px;border-radius:99px;font-size:14px;font-weight:600}
+.tg button[aria-pressed="true"]{background:var(--tx);color:var(--bg)}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin-top:48px}
+h1{font:800 clamp(34px,5.4vw,60px)/1.03 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-1.4px;margin:0 0 18px;color:var(--tx)}
+.hl{background:linear-gradient(transparent 58%,#F5B301 58%) no-repeat 0 0/0% 100%;animation:sw .9s .5s forwards ease-out;color:var(--tx)}
+.hl.b{animation-delay:1.2s}@keyframes sw{to{background-size:100% 100%}}
+@media(prefers-reduced-motion:reduce){.fl{animation:none}.hl{animation:none;background-size:100% 100%}html{scroll-behavior:auto}}
+.lead{font-size:19px;line-height:1.55;color:var(--mu);max-width:46ch;margin:0 0 26px}
+.cta{display:inline-block;background:#F5B301;color:#1A1400;font-weight:700;padding:13px 24px;border-radius:10px;text-decoration:none;font-size:17px;box-shadow:0 6px 18px rgba(245,179,1,.35)}
+.demo{background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:18px;box-shadow:0 22px 50px rgba(17,24,39,.16);transform:rotate(1.2deg)}
+.demo .t{font-size:13px;color:var(--mu);margin-bottom:4px}.dm{font-size:16px;line-height:1.65}.dm u{text-decoration:none;background:var(--y);box-shadow:inset 0 -2px #F5B301;border-radius:3px;padding:0 3px}
+.dr{display:flex;gap:10px;border-left:4px solid;padding:6px 10px;margin-top:8px;background:var(--sf);border-radius:0 6px 6px 0;font-size:14.5px}.dr b{min-width:78px}
+.dr.c{border-color:var(--gt)}.dr.u{border-color:#F5B301}.dr.m{border-color:var(--rt)}
+.w{max-width:1100px;margin:0 auto;padding:0 16px 28px}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.tool{margin-top:26px;border-radius:16px;padding:20px;box-shadow:0 14px 36px rgba(17,24,39,.1)}
+h2{font:800 20px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.3px;margin:0 0 10px;color:var(--tx)}
+h2 .q{font:400 14px "Source Sans 3",system-ui,sans-serif;letter-spacing:0}
+textarea,input,select{width:100%;background:var(--in);color:var(--tx);border:1.5px solid var(--bd);border-radius:10px;padding:11px;font:inherit}
+textarea{resize:vertical}#req{font-size:17px;min-height:150px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}.row select{width:auto}
+button{font:inherit;font-weight:700;border-radius:10px;padding:11px 18px;border:1.5px solid #F5B301;background:#F5B301;color:#1A1400;cursor:pointer}
+button.gh{background:transparent;color:var(--tx);border-color:var(--bd)}button.sm{padding:6px 12px;font-size:14px}
+.gr{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;align-items:start;margin-top:18px}
+#orig-wrap{position:sticky;top:12px}@media(max-width:820px){.gr{grid-template-columns:1fr}.hg{grid-template-columns:1fr;margin-top:30px}.demo{transform:none}#orig-wrap{position:static}}
+#orig{white-space:pre-wrap;word-break:break-word;line-height:1.75}
+mark{border-radius:3px;padding:1px 3px;color:inherit}mark.c{background:var(--g);box-shadow:inset 0 -2px var(--gt)}mark.u{background:var(--y);box-shadow:inset 0 -2px #F5B301}
+.ch{display:inline-flex;gap:6px;align-items:baseline;border-radius:8px;padding:6px 12px;font-weight:700;margin:0 8px 6px 0}
+.ch.c{background:var(--g);color:var(--gt)}.ch.u{background:var(--y);color:var(--yt)}.ch.m,.ch.b{background:var(--r);color:var(--rt)}.ch.n{background:var(--sf);color:var(--mu);border:1px solid var(--bd)}
+.it{border:1px solid var(--bd);border-left:5px solid var(--bd);border-radius:4px 10px 10px 4px;padding:10px 12px;margin:9px 0}
+#conf .it{border-left-color:var(--gt)}#unc .it{border-left-color:#F5B301}#mis .it{border-left-color:var(--rt)}
+.q{font-size:14px;color:var(--mu);margin-top:4px}.bg{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;margin-left:8px}
+.bg.b{background:var(--r);color:var(--rt)}.bg.a{background:var(--y);color:var(--yt)}.ok{color:var(--gt);font-size:13px;font-weight:600}
+input[type=checkbox]{width:auto;margin-right:8px;accent-color:#157347}ul.ck{list-style:none;padding:0;margin:0}ul.ck li{padding:4px 0}
+mark[role=button]{cursor:pointer}.fl{animation:fl 1.4s ease-out}@keyframes fl{0%{background:var(--y);box-shadow:0 0 0 3px #F5B301}100%{background:transparent;box-shadow:0 0 0 0 transparent}}.lv{display:flex;align-items:center;font-size:14px;color:var(--mu)}
+.ft{background:var(--ft);color:var(--mu);padding:22px 16px;font-size:14px;border-top:1px solid var(--bd)}.ft div{max-width:1100px;margin:0 auto}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
+.msg{margin:6px 0 0;font-size:14px;color:var(--gt)}.msg.err{color:var(--rt);font-weight:600}.msg:empty{margin:0}
+.sp{display:inline-block;width:14px;height:14px;border:2px solid #1A1400;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}@keyframes spin{to{transform:rotate(360deg)}}
+button:disabled{opacity:.65;cursor:wait}
+.rw{display:flex;gap:8px;align-items:center}.rw input{flex:1}
+.add{border-top:1px dashed var(--bd);margin-top:12px;padding-top:10px}.add input{margin-top:6px}
+.dl{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}.dl .dt{flex:1;min-width:160px}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}.tag.s{background:var(--g);color:var(--gt)}.tag.t{background:var(--y);color:var(--yt)}
+#brief,#email,#qs{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tag.x{background:var(--r);color:var(--rt)}.tag.n{background:var(--sf);color:var(--mu);border:1px solid var(--bd)}
+.bg.n{background:var(--sf);color:var(--mu);border:1px solid var(--bd)}
+.why{font-size:13.5px;color:var(--mu);margin-top:3px;font-style:italic}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+#dlg{position:fixed;inset:0;background:rgba(10,14,20,.55);display:flex;align-items:center;justify-content:center;z-index:70;padding:16px}#dlg[hidden]{display:none}
+.mb{background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:20px;max-width:460px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4)}.mb h2{margin:0 0 8px}.mb p{margin:0 0 14px;color:var(--mu)}
+mark.x{background:var(--r);box-shadow:inset 0 -2px var(--rt)}
+.bad{color:var(--rt);font-size:13px;font-weight:700}
+</style></head><body>
+<header class="hero"><div class="hw">
+<div class="nav"><div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#F5B301"/><circle cx="20" cy="20" r="9.5" fill="none" stroke="#111827" stroke-width="2.6"/><path d="M20 4.5v6M20 29.5v6M4.5 20h6M29.5 20h6" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/><path d="M20 14.2l1.7 4.1 4.1 1.7-4.1 1.7-1.7 4.1-1.7-4.1-4.1-1.7 4.1-1.7z" fill="#111827"/></svg>ScopeSpark</div><div class="tg" role="group" aria-label="Theme"><button data-th="light" aria-pressed="false">☀ Light</button><button data-th="dark" aria-pressed="false">☾ Dark</button></div></div>
+<div class="hg"><div>
+<h1>Turn “make it <span class="hl">modern</span>, <span class="hl b">ASAP</span>” into a brief you can build from.</h1>
+<p class="lead">Paste what the client sent. ScopeSpark shows what they confirmed, what is vague and what is missing, then writes the questions to send back.</p>
+<a class="cta" href="#start">Analyze a request</a></div>
+<div class="demo" aria-hidden="true"><div class="t">Client message</div>
+<div class="dm">I need a <u>modern</u> website for my bakery with <u>some</u> online ordering. Need it <u>soon</u>.</div>
+<div class="dr c"><b>Confirmed</b><span>Website, for a bakery, online ordering</span></div>
+<div class="dr u"><b>Unclear</b><span>“modern”, “some”, “soon”</span></div>
+<div class="dr m"><b>Missing</b><span>Pages, budget, exact deadline, payment method</span></div></div>
+</div></div></header>
+<div class="w">
+<div class="cd tool" id="start"><h2>Paste the client’s request</h2>
+<textarea id="req" rows="6" maxlength="5000" placeholder="e.g. I need a modern website for my clothing business. Fast turnaround, add some e-commerce features. I think we need 5 pages? Deadline is soon."></textarea>
+<div class="meta"><span class="q">🔒 Rule-based analysis. No AI model is used and nothing is uploaded: your text stays in your browser.</span><span class="q" id="cn">0 / 5000</span></div>
+<div class="row"><select id="type" aria-label="Project type"><option value="auto">Project type: auto-detect</option><option value="web">Website</option><option value="app">App / software</option><option value="design">Design (logo, poster…)</option><option value="other">Other</option></select>
+<select id="sample" aria-label="Sample requests"><option value="">Try a sample…</option><option value="web">Website (vague)</option><option value="shop">Website (online shop)</option><option value="android">Android app</option><option value="ios">iOS app</option><option value="design">Logo and poster</option><option value="other">Other (video)</option><option value="neg">Website (with exclusions)</option></select>
+<button id="go">Analyze request</button><button class="gh" id="clr">Clear</button><label class="lv"><input type="checkbox" id="live"> Analyze as I type</label></div>
+<p class="msg" id="msg" role="alert"></p><p class="msg" id="drf" hidden>💾 Your work is saved only in this browser (never uploaded). <button class="gh sm" id="drfc">Delete saved draft</button></p></div>
+<div id="out" hidden><div class="gr">
+<div class="cd" id="orig-wrap"><h2>Original request</h2><div id="orig"></div><p class="q"><mark class="c">green</mark> = confirmed (stated by client) · <mark class="u">yellow</mark> = unclear wording · <mark class="x">red</mark> = excluded by client. Click a highlight to jump to its item.</p></div>
+<div><div class="cd"><div id="chips"></div></div>
+<div class="cd"><h2>Confirmed requirements and exclusions <span class="q">(editable; every client-stated item is checked against the original)</span></h2><div id="conf"></div>
+<div class="add"><b class="q">Add a client-stated requirement (its quote must exist in the request)</b><input id="ac-l" placeholder="Requirement, e.g. Feature: contact form"><input id="ac-q" placeholder="Exact quote from the request"><select id="ac-t" aria-label="Decision this settles" style="margin-top:6px"></select><div class="row"><button class="sm" id="ac-b">Add confirmed item</button></div><p class="msg" id="ac-m"></p></div></div>
+<div class="cd"><h2>Unclear wording</h2><div id="unc"></div></div>
+<div class="cd"><h2>Missing decisions <span class="q">(Blocker / Can assume)</span></h2><div id="mis"></div></div>
+<div class="cd"><h2>Assumptions requiring client approval <span class="q">(not confirmed)</span></h2><div id="asm"></div><div class="add"><div class="row"><input id="as-t" placeholder="Add your own suggestion (not a client requirement)" style="flex:1"><button class="sm" id="as-b">Add</button></div></div></div>
+<div class="cd"><h2>Deliverables checklist <span class="q">(editable)</span></h2><div id="del"></div><div id="delr"></div><div class="add"><div class="row"><input id="ad-t" placeholder="Add a deliverable" style="flex:1"><button class="sm" id="ad-b">Add</button></div></div></div>
+<div class="cd"><h2>Questions for the client <span class="q">(Blockers first, editable)</span></h2><textarea id="qs" rows="9"></textarea><p class="q" id="qn"></p><div class="row"><button class="sm" data-cp="qs">Copy questions</button><button class="sm gh" id="rq">Regenerate questions</button></div></div>
+<div class="cd"><h2>Draft email to the client <span class="q">(editable, never sent automatically)</span></h2><div class="row" style="margin:0 0 8px"><input id="me" placeholder="Your name (signs the email)" style="flex:1;min-width:150px"><input id="sub" placeholder="Subject" style="flex:2;min-width:200px"></div><textarea id="email" rows="13"></textarea>
+<p class="msg" id="en" hidden>You edited the email by hand, so it no longer updates automatically. <button class="gh sm" id="re">Regenerate email</button></p><div class="row"><button class="sm" data-cp="email">Copy email</button></div></div>
+<div class="cd"><h2>Project brief <span class="q">(editable; updates with your edits above)</span></h2><textarea id="brief" rows="18"></textarea>
+<p class="msg" id="bn" hidden>You edited the brief by hand, so it no longer updates automatically. <button class="gh sm" id="rg">Regenerate brief</button></p><div class="row"><button class="sm" data-cp="brief">Copy brief</button><span class="msg" id="cpm" role="status"></span></div></div>
+<div class="cd"><h2>Export</h2><p class="q" style="margin:0 0 8px">PDF and Markdown match the brief above; JSON holds the structured data with quotes, verification status, questions, email and brief.</p><div class="row"><button id="xpdf">Download PDF</button><button id="xmd" class="gh">Download Markdown</button><button id="xjson" class="gh">Download JSON</button></div><p class="msg" id="xm" role="status"></p></div>
+</div></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="dlg" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt"></h2><p id="dm"></p><div class="row" id="db"></div></div></div>
+<script>
+const MAXLEN=5000;
+const norm=s=>String(s).toLowerCase().replace(/[\s\u00a0]+/g," ").replace(/[^\p{L}\p{N}₹$€£%@ ]/gu,"").replace(/\s+/g," ").trim();
+const locate=(q,t)=>{q=String(q||"").trim();if(q.length<2)return null;const i=t.indexOf(q);if(i>=0)return t.slice(i,i+q.length);const e=q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/['’]/g,"['’]").replace(/\s+/g,"\\s+");try{const m=new RegExp(e,"i").exec(t);return m?m[0]:null}catch(x){return null}};
+const verify=(q,t)=>locate(q,t)!==null;
+const LOOSE=/\b(i think|i guess|i suppose|maybe|probably|perhaps|not (?:really )?sure|unsure|might|possibly|could be|or so|something like|(?:don'?t|do not) (?:think|know|believe))\b/i;
+const SOFTH=/\b(i think|i guess|i suppose|probably)\b/i,MAYV=/\bmay\s+[a-z]/,TIGHT=/\b(about|around|roughly|approximately|approx\.?|nearly|almost)\s*$/i;
+const HEDGE=/\b(i think|i guess|i suppose|maybe|probably|perhaps|not (?:really )?sure|unsure|around|approx\w*|roughly|might|possibly|could be|or so|something like|(?:don'?t|do not) (?:think|know|believe))\b|\babout\s+(?=[₹$€]?\d)|\?/i;
+const NEG=/\b(don'?t|do not|doesn'?t|does not|isn'?t|aren'?t|no need|not need|no|not|without|never|won'?t|can'?t|cannot)\b(?!\s+(?:later|more|less|earlier))/gi;
+const MON="jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec",DAY="monday|tuesday|wednesday|thursday|friday|saturday|sunday",NUM="\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten";
+const VAGUE=[
+[/\b(modern|clean|simple|sleek|nice|attractive|beautiful|professional|premium|elegant|minimal)(?: look| design| feel| style)?\b/gi,"Style words can mean many different looks.","Which style fits best: minimal, bold and colourful, or dark mode? Any example sites you like?","style","Can assume"],
+[/\b(fast|quick|quickly|rapid)(?: turnaround| delivery)?\b/gi,"“Fast” is not a date.","What exact date must this be delivered by?","deadline","Blocker"],
+[/\b(asap|urgent(?:ly)?|soon|immediately|right away|next month|shortly|this week)\b/gi,"No exact deadline is given.","What exact date must this be delivered by?","deadline","Blocker"],
+[/\b(some|a few|several|various|basic|certain|many)\s+(?:[\w-]+\s+){0,2}(?:features?|pages?|functions?|options?|sections?|things)\b/gi,"The amount or scope is not defined.","Which specific features or pages do you need? Please list the must-haves.","scope","Blocker"],
+[/\b(user[- ]friendly|easy to use|intuitive|scalable|secure|robust|smart|powerful|better|improve\w*|like (?:amazon|flipkart|uber|netflix|airbnb|instagram|facebook|zomato|swiggy)\b)/gi,"This cannot be tested or built as written.","What does this mean in practice for you? Please give one concrete example.","quality","Can assume"],
+[/\bAI\b/g,"“AI” is not a specific feature.","What should the AI do exactly (for example answer questions, recommend products, summarise text)?","ai","Blocker"]];
+const ECOMW=/e-?commerce|online (?:order|shop|stor|sell|pay)|checkout|cart|payment|\bsell/i;
+const OBJ=q=>{const t=[];if(/images?|photos?|pictures?|text|content|copy|videos?|footage|data|product (?:list|info|details)/i.test(q))t.push("content");if(/logo|brand|colou?rs?|fonts?|guidelines/i.test(q))t.push("brand");if(/domain|hosting/i.test(q))t.push("host");return t};
+const PRETTY={"google analytics":"Google Analytics","google maps":"Google Maps","whatsapp":"WhatsApp","mailchimp":"Mailchimp","zoho":"Zoho","salesforce":"Salesforce","hubspot":"HubSpot","crm":"CRM","sms":"SMS service","sendgrid":"SendGrid","twilio":"Twilio","razorpay":"Razorpay","stripe":"Stripe","paypal":"PayPal","payu":"PayU","cashfree":"Cashfree","payment gateway":"payment gateway"};
+const pr=x=>{const k=x.toLowerCase().replace(/\s+/g," ");return PRETTY[k]||x};
+const QUAL="about|around|roughly|approximately|approx\\.?|nearly|almost|over|more than|at least|up to|less than|fewer than|no more than|maximum of|minimum of|exactly|precisely|only|just";
+const qcls=m=>{const ql=(m[1]||"").toLowerCase();if(!ql||/^(exactly|precisely|just|only)$/.test(ql))return null;if(/^(about|around|roughly|approximately|approx\.?|nearly|almost)$/.test(ql))return{why:"Approximate quantity, not an exact count.",q:"What is the exact number of products you will list?"};return{why:"Only a minimum or maximum is given, not the exact total.",q:"What is the exact number of products you will list?"}};
+const objOf=q=>q.replace(/^.*?\b(?:provide|supply|send|give|share|deliver)\s*/i,"").replace(/[.!?]+$/,"").trim();
+const S2="[^.!?\\n]*",VB="(?:provide|supply|send|give|share|deliver)";
+const CONF=[
+{k:"integ",re:/\b(google analytics|google maps|whatsapp|mailchimp|zoho|salesforce|hubspot|crm|sendgrid|twilio|sms (?:service|gateway|notifications?)|email (?:service|integration)|external apis?|third[- ]party (?:services?|apis?|tools?)|api integration)\b/gi,l:m=>"Integration: "+pr(m[0]),o:{neg:1,topic:["integ"]}},
+{k:"feat",re:/\b(?:sales |customer |user )?analytics(?: dashboard)?\b/gi,l:m=>"Feature: "+m[0].toLowerCase(),o:{neg:1}},
+{k:"type",re:/\b(e-?commerce (?:web)?site|web ?site|web app(?:lication)?|landing page|portfolio|dashboard|logo|poster|brochure|chatbot|software|video|(?:mobile )?app(?:lication)?)\b/gi,l:m=>"Deliverable: "+m[0].toLowerCase(),o:{topic:["deliv"],qok:1,neg:1,imm:1}},
+{k:"biz",re:/\b(?:my|our)\s+((?:[a-z]+\s+){0,2}(?:business|store|shop|company|startup|restaurant|bakery|cafe|clinic|school|agency|firm|salon|gym|studio|boutique|hotel|hospital|ngo|institute|academy))\b|\b(?:we|i) (?:run|own|have) an? ((?:[a-z]+\s+){0,2}(?:business|store|shop|company|startup|restaurant|bakery|cafe|clinic|school|agency|firm|salon|gym|studio|boutique|hotel|hospital|ngo|institute|academy))\b/gi,l:m=>"Business: "+(m[1]||m[2]),o:{qok:1,imm:1}},
+{k:"loc",re:/\b(?:in|at|near|based in|located in)\s+(Bengaluru|Bangalore|Mumbai|Delhi|New Delhi|Chennai|Pune|Hyderabad|Kolkata|Ahmedabad|Jaipur|Kochi|Mysuru|Mysore|Coimbatore|Surat|Lucknow|India|Dubai|Singapore|London|New York|USA|UK|Australia|Canada)\b/g,l:m=>"Location: "+m[1],o:{qok:1,imm:1}},
+{k:"aud",re:/\bfor (?:my |our )?((?:new |existing |current |young )?(?:students|customers|clients|teachers|doctors|patients|users|kids|children|employees|members|farmers))\b/gi,l:m=>"Audience: "+m[1],o:{topic:["aud"],qok:1,imm:1}},
+{k:"payint",re:/\b(razorpay|stripe|paypal|payu|cashfree|payment gateway)\b/gi,l:m=>"Payment integration: "+pr(m[0]),o:{neg:1,topic:["pay"],ecom:1}},
+{k:"pay",re:/\b(upi|cash on delivery|cod|credit cards?|debit cards?|net banking)\b/gi,l:m=>"Payment method: "+m[0].toLowerCase(),o:{neg:1,topic:["pay"],ecom:1}},
+{k:"book",re:/\b(?:book(?:ing)?|schedul(?:e|ing)|reserv(?:e|ing))\s+(?:of\s+)?(?:(?:salon|doctor|doctors|online|clinic|medical|service|meeting|customer|their|an?|the)\s+)*(?:appointments?|slots?|services?|meetings?|tables?|rooms?|tickets?|classes|sessions?)\b|\bappointment (?:booking|scheduling|system)\b|\b(?:reservation|booking) (?:system|calendar)\b|\bonline appointments?\b|\b(?:doctor|salon|clinic) appointments?\b|\bmeeting scheduling\b|\bservice booking\b/gi,l:m=>"Feature: "+(/appointment/i.test(m[0])?"appointment booking":/reserv/i.test(m[0])?"reservation system":/meeting/i.test(m[0])?"meeting scheduling":/service/i.test(m[0])?"service booking":/calendar/i.test(m[0])?"booking calendar":"booking"),o:{neg:1,booking:1,fk:"feat"}},
+{k:"qty",re:new RegExp("\\b(?:("+QUAL+")\\s+)?(\\d{1,3}(?:,\\d{3})+|\\d+)\\s+(?:different |individual )?(products?|items?|skus?)\\b","gi"),l:m=>"Product quantity: "+m[2]+" "+m[3].toLowerCase(),o:{topic:["cat"],cls:qcls,ecomHint:1}},
+{k:"qty",re:new RegExp("\\b(?:catalog(?:ue)?|inventory)\\s+(?:of|with|has|is)\\s+(?:("+QUAL+")\\s+)?(\\d{1,3}(?:,\\d{3})+|\\d+)\\b","gi"),l:m=>"Product quantity: "+m[2],o:{topic:["cat"],cls:qcls,ecomHint:1}},
+{k:"feat",re:/\b(online (?:orders?|booking|payments?|ordering|shop|store)|log-?in|sign[- ]?up|sign[- ]?in|authentication|user accounts?|admin (?:panel|dashboard)|blog|contact form|live chat|search|notifications?|shopping cart|cart|checkout|newsletter|multi-?language|dark mode|reports?|e-?commerce)\b/gi,l:m=>"Feature: "+m[0].toLowerCase(),o:{neg:1,topic:q=>/log-?in|sign|account|authentication/i.test(q)?["auth"]:/notification/i.test(q)?["notify"]:[],ecom:q=>ECOMW.test(q),booking:q=>/online booking/i.test(q)}},
+{k:"signm",re:/\b(?:sign[- ]?up|log-?in|register|registration)\s+(?:with|using|via|by)\s+(?:their |your |a )?(phone number|phone|mobile number|mobile|otp|email|google|facebook)\b/gi,l:m=>"Sign-up method: "+m[1].toLowerCase(),o:{soft:1,topic:["auth"]}},
+{k:"role",re:/\b(?:separate )?(?:admin|customer|student|teacher|doctor|patient|manager|vendor|driver)s?(?: and (?:admin|customer|student|teacher|doctor|patient|manager|vendor|driver)s?)? (?:roles?|logins?|accounts?|portals?)\b/gi,l:m=>"User roles: "+m[0].toLowerCase(),o:{soft:1}},
+{k:"pages",re:new RegExp("\\b("+NUM+")\\s+(?:pages?|screens?)\\b","gi"),l:m=>"Pages / screens: "+m[1],o:{topic:["pages"]}},
+{k:"pagesN",re:/\b(?:home|about(?: us)?|contact(?: us)?|pricing|services|shop|products?|gallery|faq|menu)\s+pages?\b/gi,l:m=>"Page named: "+m[0].toLowerCase(),o:{topic:["pages"]}},
+{k:"budget",re:/(?:₹|rs\.?|inr|\$|usd|€)\s?\d[\d,]*(?:\.\d+)?\s?(?:k|lakhs?|lacs?)?|\b\d[\d,]*\s?(?:k|lakhs?|lacs?)\s+budget\b/gi,l:m=>"Budget: "+m[0].trim(),o:{topic:["budget"],hq:"The budget looks approximate. What is the fixed budget?"}},
+{k:"deadline",re:new RegExp("\\b(?:by|before|until|deadline(?: is)?|on)\\s+(?:\\d{1,2}(?:st|nd|rd|th)?\\s+(?:"+MON+")[a-z]*|(?:"+MON+")[a-z]*\\s+\\d{1,2}(?:st|nd|rd|th)?|\\d{1,2}[\\/.-]\\d{1,2}(?:[\\/.-]\\d{2,4})?|"+DAY+"|tomorrow|end of (?:the )?(?:week|month))\\b|\\b(?:in|within)\\s+\\d+\\s+(?:days?|weeks?|months?)\\b","gi"),l:m=>"Deadline: "+m[0].replace(/^(?:deadline(?: is)?|by|before|until|on)\s+/i,""),o:{topic:["deadline"],hq:"The deadline sounds uncertain. What is the exact date?"}},
+{k:"plat",re:/\b(android|ios|iphone)\b/gi,l:m=>"Platform: "+m[0],o:{topic:["plat"]}},
+{k:"dev",re:/\b(mobile|desktop|tablet|laptop)s?\b(?![- ]app)/gi,l:m=>"Devices: "+m[0].toLowerCase(),o:{topic:["resp"]}},
+{k:"tech",re:/\b(react|angular|vue|next\.?js|wordpress|shopify|wix|flutter|django|flask|node(?:\.?js)?|php|laravel|python|figma|firebase|supabase|mongodb|mysql|postgres(?:ql)?|sqlite|bootstrap|tailwind|aws|azure)\b/gi,l:m=>"Preferred technology: "+m[0],o:{}},
+{k:"fmt",re:/\b(png|jpe?g|svg|pdf|print[- ]ready|high[- ]res(?:olution)?)\b/gi,l:m=>"Output format: "+m[0],o:{topic:["fmt"]}},
+{k:"dims",re:/\b\d+\s?(?:x|×)\s?\d+(?:\s?(?:px|cm|mm|inches|in))?\b|\ba[0-5]\b|\b\d+\s?(?:px|cm|mm|inches)\b/gi,l:m=>"Dimensions: "+m[0],o:{topic:["dims"]}},
+{k:"conc",re:new RegExp("\\b("+NUM+")\\s+(?:design )?(?:concepts?|options?|versions?|variations?)\\b","gi"),l:m=>"Design concepts: "+m[1],o:{topic:["conc"]}},
+{k:"use",re:/\b(printed?|social media|instagram|facebook|banner|packaging|billboard|flyers?)\b/gi,l:m=>"Usage: "+m[0].toLowerCase(),o:{topic:["use"]}},
+{k:"store",re:/\b(play store|app store|publish(?:ed)?(?: on| to)?)\b/gi,l:m=>"Publishing: "+m[0].toLowerCase(),o:{topic:["store"]}},
+{k:"dur",re:new RegExp("\\b(?:under|less than|within|maximum of|max(?:imum)?|no more than)\\s+("+NUM+")\\s+(?:minutes?|mins?|seconds?|hours?|pages?)\\b","gi"),l:m=>"Length limit: "+m[0].toLowerCase(),o:{soft:1}},
+{k:"lang",re:/\bin (English|Hindi|Kannada|Tamil|Telugu|Malayalam|Marathi|Bengali|Gujarati|Spanish|French|German)\b/g,l:m=>"Language: "+m[1],o:{soft:1}},
+{k:"goal",re:new RegExp(S2+"\\b(?:so that|in order to|to (?:sell|increase|attract|get more|help|allow|let|enable|track|manage|show|reach|grow|promote|book|order|train|teach))\\b"+S2,"gi"),l:m=>"Objective: "+m[0].trim(),o:{soft:1,topic:["goal"]}},
+{k:"respF",re:new RegExp(S2+"\\b(?:i|we) (?:will|shall|promise to|are going to)\\s+"+VB+"\\b"+S2+"|"+S2+"\\b(?:i|we)'ll\\s+"+VB+"\\b"+S2,"gi"),l:m=>"Client commitment: "+objOf(m[0].trim()),o:{soft:1,topic:q=>OBJ(q),kind:"commitment",ctype:"firm"}},
+{k:"respP",re:new RegExp(S2+"\\b(?:i|we) (?:can|could|are able to|am able to)\\s+"+VB+"\\b"+S2,"gi"),l:m=>"Client capability: "+objOf(m[0].trim()),o:{soft:1,topic:q=>OBJ(q),ctype:"possible"}},
+{k:"respU",re:new RegExp(S2+"\\b(?:i|we) (?:may|might|could perhaps)\\s+"+VB+"\\b"+S2+"|"+S2+"\\bperhaps (?:i|we) (?:will|can|could)\\s+"+VB+"\\b"+S2,"gi"),l:m=>"Unclear commitment: "+objOf(m[0].trim()),o:{soft:1,topic:q=>OBJ(q),ctype:"uncertain"}},
+{k:"rev",re:new RegExp(S2+"\\brevisions?\\b"+S2,"gi"),l:m=>"Revisions: "+m[0].trim(),o:{soft:1,topic:["rev"]}},
+{k:"appr",re:new RegExp(S2+"\\b(?:approve|approval|sign[- ]?off)\\b"+S2,"gi"),l:m=>"Approval: "+m[0].trim(),o:{soft:1,topic:["appr"]}},
+{k:"done",re:new RegExp(S2+"\\b(?:done when|accepted when|acceptance criteria|success criteria|complete when)\\b"+S2,"gi"),l:m=>"Acceptance: "+m[0].trim(),o:{soft:1,topic:["done"]}},
+{k:"host",re:new RegExp(S2+"\\b(?:domain|hosting)\\b"+S2,"gi"),l:m=>"Domain / hosting: "+m[0].trim(),o:{soft:1,topic:["host"]}},
+{k:"slots",re:new RegExp(S2+"\\b(?:time slots?|availability|opening hours|working hours|slot duration)\\b"+S2,"gi"),l:m=>"Availability: "+m[0].trim(),o:{soft:1,topic:["slots"]}},
+{k:"cancel",re:new RegExp(S2+"\\b(?:cancel(?:l?ation)?|reschedul\\w*)\\b"+S2,"gi"),l:m=>"Cancellation: "+m[0].trim(),o:{soft:1,topic:["cancel"]}},
+{k:"refs",re:new RegExp(S2+"\\b(?:references?|inspiration|inspired by)\\b"+S2,"gi"),l:m=>"Design reference: "+m[0].trim(),o:{soft:1,topic:["refs"]}},
+{k:"review",re:new RegExp(S2+"\\b(?:review process|reviewed by|feedback)\\b"+S2,"gi"),l:m=>"Review: "+m[0].trim(),o:{soft:1,topic:["review"]}},
+{k:"hand",re:new RegExp(S2+"\\b(?:handover|hand over|source (?:code|files)|documentation)\\b"+S2,"gi"),l:m=>"Handover: "+m[0].trim(),o:{soft:1,topic:["hand"]}},
+{k:"data",re:new RegExp(S2+"\\b(?:database|cloud storage|offline|store (?:user )?data)\\b"+S2,"gi"),l:m=>"Data: "+m[0].trim(),o:{soft:1,topic:["data"]}},
+{k:"list",re:new RegExp(S2+"\\b(?:deliverables?|should include|must include)\\b"+S2,"gi"),l:m=>"Deliverables: "+m[0].trim(),o:{soft:1,topic:["list"]}},
+{k:"cons",re:new RegExp(S2+"\\b(?:must|has to|have to|required to|should not|shouldn't)\\b"+S2,"gi"),l:m=>"Constraint: "+m[0].trim(),o:{soft:1}}];
+const W={goal:"Knowing the goal lets us judge what really matters and what success looks like.",aud:"The audience decides the design, language and features.",deadline:"A fixed date is needed to plan the work and confirm it is realistic.",budget:"The budget decides how much can be built.",done:"Written acceptance criteria prevent disputes about when the work is finished.",rev:"Revision limits keep the scope and cost under control.",appr:"We need to know who gives final approval so work is not blocked.",pages:"The page list is needed to estimate effort and plan the site structure.",content:"Content (text, photos) is often late; we must know who provides it.",brand:"Brand assets keep the result consistent with the client’s identity.",host:"Domain and hosting must be arranged before the site can go live.",pay:"Payment methods decide the checkout design and which gateway to integrate.",cat:"The catalogue size affects the design and the effort to add products.",ship:"Delivery rules affect checkout and customer information.",integ:"Third-party tools must be planned early because they add effort.",resp:"We need to know which devices must be supported.",plat:"The platform decides the technology and the cost.",feats:"The core feature list defines the scope of the first version.",auth:"Accounts add security and data-handling work.",data:"Data storage decides the backend and hosting needs.",store:"Store publishing has its own requirements and review time.",fmt:"File formats must be known before final artwork is prepared.",dims:"Sizes must be fixed before design starts.",refs:"References show the style the client expects.",conc:"The number of concepts affects the time and cost.",use:"Where it will be used decides format and quality.",deliv:"We must agree the end product before starting.",list:"A written list of deliverables avoids misunderstandings.",review:"A review process keeps feedback organised.",hand:"Handover terms define what the client receives at the end.",slots:"Available days and time slots decide how the booking calendar is built.",cancel:"Cancellation rules affect the booking flow and customer communication.",notify:"Confirmations and reminders reduce missed bookings."};
+const CK={
+all:[["goal","Main goal and what success looks like","Blocker","What is the main goal, and how will we know the project is a success?","Success = the requester confirms the stated features work."],
+["aud","Target audience","Can assume","Who will use this (your audience or customers)?","General public."],
+["deadline","Exact deadline","Blocker","What exact date must this be delivered by?",""],
+["budget","Budget","Blocker","What is your budget for this project?",""],
+["done","Acceptance criteria (definition of done)","Blocker","What must be true for you to accept the work as finished?",""],
+["rev","Revision expectations","Can assume","How many rounds of changes do you expect?","2 revision rounds."],
+["appr","Who approves the work","Can assume","Who gives final approval?","The requester."]],
+web:[["pages","Pages and website structure","Blocker","Which pages do you need (for example Home, About, Products, Contact)?",""],
+["content","Content and images","Can assume","Will you supply the text and photos, or should we create them?","Client supplies content."],
+["brand","Branding and design references","Can assume","Do you have a logo, brand colours or websites you like?","No brand assets yet."],
+["host","Domain and hosting","Can assume","Do you already own a domain and hosting?","Client provides domain; hosting set up on request."],
+["resp","Responsive and device requirements","Can assume","Which devices must it work on (mobile, tablet, desktop)?","Works on mobile and desktop."],
+["pay","Payment and checkout","Blocker","Which payment methods should customers use (UPI, cards, cash on delivery)?","","ecom"],
+["cat","Product catalogue","Blocker","Roughly how many products will be listed?","","ecom"],
+["ship","Delivery and shipping","Can assume","Where do you deliver, and who handles shipping?","Shipping handled by the client.","ecom"],
+["integ","Integrations","Can assume","Should it connect to any other tools (WhatsApp, Google Maps, analytics, CRM)?","No integrations."]],
+app:[["plat","Platform (Android, iOS or web)","Blocker","Which platforms do you need: Android, iOS or both?",""],
+["feats","Core features","Blocker","What are the 3 to 5 most important features?",""],
+["auth","Login and user accounts","Can assume","Do users need to create accounts and log in?","Email login."],
+["data","Database and storage","Can assume","Does the app need to store data online or work offline?","Online storage."],
+["integ","Integrations","Can assume","Should it connect to other services (payments, maps, notifications)?","No integrations."],
+["store","Publishing requirements","Can assume","Should we publish it to the Play Store or App Store?","Not included."]],
+design:[["fmt","Output formats","Blocker","Which file formats do you need (PNG, SVG, PDF)?",""],
+["dims","Dimensions","Blocker","What sizes do you need (for example pixels or print size)?",""],
+["brand","Branding","Blocker","Do you have brand colours, fonts or a logo we should use?",""],
+["refs","Design references","Can assume","Are there designs you like that we can use as references?","No references; designer proposes a style."],
+["conc","Number of design concepts","Can assume","How many design options do you want to see first?","2 concepts."],
+["use","Usage requirements","Blocker","Where will it be used (print, website, social media)?",""]],
+other:[["deliv","Expected end product","Blocker","What exactly should we deliver (describe the end product)?",""],
+["list","Required deliverables","Blocker","Please list every item that must be delivered.",""],
+["content","Content and resources","Can assume","Which materials (scripts, photos, data) will you provide?","Client provides source materials."],
+["review","Review process","Can assume","How should the work be reviewed (who, how many rounds)?","One review round."],
+["hand","Handover requirements","Can assume","How should the work be handed over (files, training, documents)?","Delivery by file share."]]};
+const EXTRA=[["slots","Availability and time slots","Blocker","What days and time slots can customers book, and how long is each appointment?","","booking"],["cancel","Cancellation and rescheduling","Can assume","Can customers cancel or reschedule, and until when?","Free cancellation up to 24 hours before.","booking"],["notify","Booking confirmations and reminders","Can assume","Should customers receive confirmations or reminders (SMS, email or app notification)?","Email confirmation only.","booking"]];
+const DEL={web:["Website design and layout","Responsive pages (mobile and desktop)","Content placement","Basic testing and bug fixes","Handover of source files"],app:["App build for the agreed platforms","Core features working","Basic testing and bug fixes","Handover of source code"],design:["Design concept(s)","Revisions as agreed","Final files in agreed formats"],other:["Agreed end product","Review and revisions","Final handover"]};
+const KN={web:"Website",app:"App / software",design:"Design",other:"Other"};
+const bounds=(t,s,e)=>{const ss=Math.max(t.lastIndexOf(".",s-1),t.lastIndexOf("!",s-1),t.lastIndexOf("?",s-1),t.lastIndexOf("\n",s-1))+1,sn=t.slice(e).search(/[.!?\n]/);return[ss,sn<0?t.length:e+sn+1]};
+const SPLIT=/[,;]|\bbut\b|\bhowever\b/i;
+function hedged(t,s,e,o){const[ss,se]=bounds(t,s,e),before=t.slice(ss,s).split(SPLIT).pop(),after=t.slice(e,se).split(SPLIT)[0],clause=before+t.slice(s,e)+after;
+let loose=LOOSE.test(clause);if(loose&&o.imm&&!new RegExp(LOOSE.source.replace("i think|i guess|i suppose|","").replace("|probably",""),"i").test(clause))loose=false;
+return loose||MAYV.test(clause)||TIGHT.test(t.slice(Math.max(ss,s-16),s))||(!o.qok&&t[se-1]==="?")}
+function negated(t,s,e){const[ss,se]=bounds(t,s,e),before=t.slice(ss,s).split(SPLIT).pop(),after=t.slice(e,se);
+if(/^\s*(?:is |are |will be )?(?:not (?:needed|required|necessary)|isn'?t (?:needed|required))/i.test(after))return 1;
+const nb=(before.match(NEG)||[]).length;if(!nb)return 0;if(nb>=2||/\b(without|unless|except)\b/i.test(after))return 2;return 1}
+const evid=(q,t)=>t.includes(q)?"exact":verify(q,t)?"normalised":null;
+const typeKind=l=>/web ?site|landing|portfolio|e-?commerce|online (?:store|shop)/.test(l)?"web":/logo|poster|brochure/.test(l)?"design":/app|software|dashboard|chatbot|web app/.test(l)?"app":null;
+function analyze(t,sel){let sp=[],conf=[],unc=[],rej=0;const ov=(s,e)=>sp.some(p=>s<p.e&&e>p.s);
+for(const[re,why,q,key,sev]of VAGUE)for(const m of t.matchAll(new RegExp(re.source,re.flags))){const s=m.index,e=s+m[0].length;if(ov(s,e))continue;sp.push({s,e,t:"u",q:m[0]});unc.push({quote:m[0],why,q,key,sev,ecom:ECOMW.test(m[0])});}
+for(const R of CONF){const o=R.o||{};for(const m of t.matchAll(new RegExp(R.re.source,R.re.flags))){const q=m[0].trim();if(!q)continue;const s=m.index+(m[0].length-m[0].trimStart().length),e=s+q.length,over=ov(s,e);if(over&&!o.soft)continue;
+if(R.k==="type"&&/\b(?:i|we)(?:'ll| will| can| could| may| might| shall)\s+(?:provide|supply|send|give|share|deliver)\b/i.test(bounds(t,s,e).map(x=>x).length?t.slice(bounds(t,s,e)[0],bounds(t,s,e)[1]):""))continue;
+let topics=typeof o.topic==="function"?o.topic(q):(o.topic||[]);const tk=topics[0]||R.k,fk=o.fk||R.k;const hed=hedged(t,s,e,o);
+const toUnc=(why,qq,sev,extra)=>{if(!over)sp.push({s,e,t:"u",q});if(!unc.some(u=>u.quote===q))unc.push({quote:q,why,q:qq,key:tk,sev,ecom:!!o.ecomHint||ECOMW.test(q),...extra})};
+if(o.ctype){const ty=(o.ctype==="uncertain"||hed)?"uncertain":o.ctype;if(ty!=="firm"){const ob=objOf(q);toUnc(ty==="possible"?"The client says they can provide this, but has not promised it.":"The client is unsure whether they will provide this.","Can you confirm that you will provide "+(ob||"this")+", and by when?","Can assume",{ctype:ty,label:(ty==="possible"?"Possible client commitment: ":"Unclear commitment: ")+ob});continue}}
+const cl=o.cls&&o.cls(m);if(cl){toUnc(cl.why,"You wrote “"+q+"”. "+cl.q,"Blocker");continue}
+if(hed){toUnc("Stated with uncertainty, so it is not confirmed.",o.hq||"Can you confirm this is definite? You wrote “"+q+"”.",["pages","budget","deadline","deliv","plat","cat"].includes(tk)?"Blocker":"Can assume");continue}
+const ng=o.neg?negated(t,s,e):0;if(ng===2){toUnc("Negative wording that can be read in more than one way.","You wrote “"+q+"”. Please confirm clearly whether this is required.",R.k==="type"?"Blocker":"Can assume");continue}
+if(!evid(q,t)){rej++;continue}
+const neg=ng===1;let label=R.l(m);if(neg){label="Not required: "+label.replace(/^[^:]*:\s*/,"");if(R.k==="type")topics=[]}
+if(conf.some(c=>c.label===label))continue;const ec=!neg&&(typeof o.ecom==="function"?o.ecom(q):!!o.ecom),bk=!neg&&(typeof o.booking==="function"?o.booking(q):!!o.booking);
+if(!over)sp.push({s,e,t:"c",q});conf.push({fid:fk+"|"+q.toLowerCase(),key:fk,label,quote:q,topics,neg,ecom:ec,booking:bk,kind:neg?"excluded":(o.kind||"stated"),ev:evid(q,t)});}}
+// platform contradiction, e.g. "Android-only" together with "iOS"
+const om=t.match(/\b(android|ios|iphone)[- ]only\b/i);if(om){const p0=om[1].toLowerCase().replace("iphone","ios"),oi=om.index,oe=oi+om[0].length,others=[...t.matchAll(/\b(android|ios|iphone)\b/gi)].filter(x=>(x.index<oi||x.index>=oe)&&x[1].toLowerCase().replace("iphone","ios")!==p0);
+if(others.length){const keepC=conf.filter(c=>c.key==="plat");const contradictoryConstraints=conf.filter(c=>c.key==="cons"&&/\b(android|ios|iphone)\b/i.test(c.quote));conf=conf.filter(c=>c.key!=="plat"&&!contradictoryConstraints.includes(c));sp=sp.filter(p=>!(p.t==="c"&&keepC.some(c=>c.quote===p.q)));
+const why="Conflicting platform statements: “"+om[0]+"” and “"+others[0][0]+"”.",qq="Which platforms do you actually need: Android only, iOS only, or both?";
+sp=sp.filter(p=>!(p.s<oe&&p.e>oi));sp.push({s:oi,e:oe,t:"u",q:om[0]});unc.push({quote:om[0],why,q:qq,key:"plat",sev:"Blocker",ecom:false});
+const x=others[0];if(!sp.some(p=>x.index<p.e&&x.index+x[0].length>p.s))sp.push({s:x.index,e:x.index+x[0].length,t:"u",q:x[0]});if(!unc.some(u=>u.quote===x[0]))unc.push({quote:x[0],why,q:qq,key:"plat",sev:"Blocker",ecom:false})}}
+const ty=conf.filter(c=>c.key==="type"&&!c.neg).map(c=>c.label.toLowerCase());let kind=sel!=="auto"?sel:null;if(!kind)for(const l of ty){kind=typeKind(l);if(kind)break}
+if(!kind)kind=(!ty.length&&/e-?commerce|online (?:store|shop)|\bwebsite\b/i.test(t))?"web":"other";
+sp.sort((a,b)=>a.s-b.s);return{sp,conf,unc,kind,rej}}
+function missing(conf,unc,kind,na){const pos=conf.filter(c=>!c.neg),ecom=pos.some(c=>c.ecom)||unc.some(u=>u.ecom)||pos.some(c=>c.topics.includes("pay")||c.topics.includes("cat")),booking=pos.some(c=>c.booking)||unc.some(u=>u.booking),out=[];
+const items=[...CK.all,...CK[kind],...((kind==="web"||kind==="app")?EXTRA:[])];
+for(const[key,label,sev0,q0,asm,when]of items){if(when==="ecom"&&!ecom)continue;if(when==="booking"&&!booking)continue;if(na.includes(key))continue;let sev=sev0,q=q0,lb=label;
+if(key==="feats"){const fs=pos.filter(c=>c.key==="feat");if(fs.length>=2)continue;if(fs.length===1){sev="Can assume";lb="Additional core features";q="Besides "+fs[0].label.replace(/^Feature: /,"")+", are there other must-have features?"}}
+else if(conf.some(c=>c.topics.includes(key)))continue;
+if(unc.some(u=>u.key===key))continue;out.push({key,label:lb,sev,why:W[key]||"",q,asm});}return out}
+function buildQs(unc,mis){const g={},order=[];for(const u of unc){if(!g[u.key]){g[u.key]={sev:u.sev,q:u.q,quotes:[]};order.push(u.key)}if(!g[u.key].quotes.includes(u.quote))g[u.key].quotes.push(u.quote);if(u.sev==="Blocker")g[u.key].sev="Blocker"}
+const items=order.map(k=>({sev:g[k].sev,text:(/^(Can you confirm|You wrote|Which platforms)/.test(g[k].q)?"":"You wrote "+g[k].quotes.map(q=>"“"+q+"”").join(" and ")+". ")+g[k].q}));
+for(const m of mis)if(!g[m.key])items.push({sev:m.sev,text:m.q});
+const out=[];for(const sv of["Blocker","Can assume"])for(const i of items)if(i.sev===sv&&!out.some(o=>o.text===i.text))out.push({text:i.text,sev:sv});return out}
+function genDel(conf,kind,unc){const st=[],tb=[],cm=[];const ec=conf.some(c=>c.ecom&&!c.neg)||unc.some(u=>u.ecom);
+for(const c of conf){if(c.neg)continue;if(c.key==="type")st.push({t:c.label.replace(/^Deliverable: /,""),src:c.fid});else if(c.key==="feat"||c.key==="integ"||c.key==="payint")st.push({t:c.label.replace(/^(Feature|Integration|Payment integration): /,c.key==="payint"?"Payment integration: ":""),src:c.fid});else if(c.key==="pages"||c.key==="pagesN")st.push({t:c.label,src:c.fid});else if(c.kind==="commitment")cm.push({t:"Provided by client: "+c.label.replace(/^Client commitment: /,""),src:c.fid})}
+for(const x of DEL[kind])tb.push({t:x});if(kind==="web"&&ec){tb.push({t:"Product catalogue setup"});tb.push({t:"Checkout and payment setup"})}return{st,tb,cm}}
+
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S=null,tt,storOK=true;const SK="scopespark-draft-v2";
+const EX={web:"Hi, I need a modern website for my clothing business. Fast turnaround, add some e-commerce features. I think we need 5 pages? Deadline is soon. Let’s chat.",
+shop:"We run a bakery in Pune and want an online store to sell cakes. Customers should pay by UPI. We have about 40 products. Budget is ₹60,000 and we need it live by 20 January.",
+android:"We want an Android app for our students with login and notifications. Budget is ₹50,000 and we need it by 15 January. Should be user-friendly and use AI.",
+ios:"I want an iOS app for booking salon appointments. Customers should sign up with their phone number. Maybe we can launch in a couple of months?",
+design:"Need a logo and a poster for my bakery. Something clean and professional, ASAP. We will send our brand colours.",
+other:"Please prepare a training video for our new employees. It must be under five minutes and in English.",
+neg:"I need a website for my yoga studio. I don't need online payments. No login is needed. We can provide product images."};
+const getQ=()=>$("qs").value.split("\n").map(l=>l.replace(/^\s*\d+\.\s*/,"").trim()).filter(Boolean);
+const setQ=a=>{$("qs").value=a.map((q,i)=>(i+1)+". "+q).join("\n")};
+const say=(id,m,bad)=>{const e=$(id);e.textContent=m||"";e.className="msg"+(bad?" err":"")};
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)}
+function ask(title,msg,btns){return new Promise(res=>{$("dt").textContent=title;$("dm").textContent=msg;const b=$("db");b.innerHTML="";const prev=document.activeElement;const done=v=>{$("dlg").hidden=true;document.removeEventListener("keydown",kd);if(prev&&prev.focus)prev.focus();res(v)};const kd=e=>{if(e.key==="Escape")done("cancel")};
+btns.forEach((x,i)=>{const el=document.createElement("button");el.textContent=x.t;if(!x.p)el.className="gh";el.onclick=()=>done(x.v);b.appendChild(el);if(i===0)setTimeout(()=>el.focus(),0)});document.addEventListener("keydown",kd);$("dlg").hidden=false})}
+function topicOpts(){const seen=new Set(),o=['<option value="">Settles no specific decision</option>'];for(const it of [...CK.all,...CK[S.kind],...EXTRA]){if(seen.has(it[0]))continue;seen.add(it[0]);o.push('<option value="'+it[0]+'">Settles: '+esc(it[1])+"</option>")}$("ac-t").innerHTML=o.join("")}
+function addSpan(c){const k=S.text.toLowerCase().indexOf(c.quote.toLowerCase());if(k>=0&&!S.sp.some(p=>k<p.e&&k+c.quote.length>p.s))S.sp.push({s:k,e:k+c.quote.length,t:"c",q:c.quote})}
+function build(t,sel,prev){const r=analyze(t,sel);let dropped=0;
+const conf=r.conf.filter(c=>!(prev&&prev.removed[c.fid])).map(c=>prev&&prev.edits[c.fid]?{...c,label:prev.edits[c.fid]}:c);
+if(prev)for(const u of prev.conf.filter(c=>c.user)){const ev=evid(u.quote,t);if(ev)conf.push({...u,ev});else dropped++}
+S={text:t,sel,kind:r.kind,sp:r.sp,unc:r.unc,rej:r.rej,conf,na:prev?prev.na:[],removed:prev?prev.removed:{},edits:prev?prev.edits:{},sugg:prev?prev.sugg:[],del:prev?prev.del:[],delRemoved:prev?prev.delRemoved:[],dirty:!!(prev&&prev.dirty),mdirty:!!(prev&&prev.mdirty),subManual:!!(prev&&prev.subManual),qManual:!!(prev&&prev.qManual),prevAuto:prev?prev.prevAuto:[],qsev:{},touched:!!(prev&&prev.touched)};
+for(const c of S.conf.filter(c=>c.user))addSpan(c);return dropped}
+function syncDel(){const g=genDel(S.conf,S.kind,S.unc),ids=new Set(S.conf.map(c=>c.fid)),rm=new Set(S.delRemoved.map(r=>r.key)),keep=[];
+for(const d of S.del){if(d.st==="user"){keep.push(d);continue}if(d.touched){if((d.st==="stated"||d.st==="commit")&&!ids.has(d.src))d.st="tbc";keep.push(d)}}
+const has=t=>keep.some(k=>k.t.toLowerCase()===t.toLowerCase()||(k.orig&&k.orig.toLowerCase()===t.toLowerCase())),out=[...keep],add=(x,st)=>{if(rm.has(x.t.toLowerCase())||has(x.t))return;out.push({t:x.t,orig:x.t,st,src:x.src,done:false})};
+g.st.forEach(x=>add(x,"stated"));g.cm.forEach(x=>add(x,"commit"));g.tb.forEach(x=>add(x,"tbc"));const rank={stated:0,commit:1};out.sort((a,b)=>(rank[a.st]??2)-(rank[b.st]??2));S.del=out}
+function sync(){S.mis=missing(S.conf,S.unc,S.kind,S.na);const auto=buildQs(S.unc,S.mis),tx=auto.map(a=>a.text);S.qsev={};auto.forEach(a=>S.qsev[a.text]=a.sev);
+if(!S.qManual)setQ(tx);else{let q=getQ().filter(l=>!(S.prevAuto.includes(l)&&!tx.includes(l)));for(const a of tx)if(!q.includes(a)&&!S.prevAuto.includes(a))q.push(a);setQ(q)}S.prevAuto=tx;syncDel()}
+const lbl=k=>{const it=[...CK.all,...CK[S.kind],...EXTRA].find(x=>x[0]===k);return it?it[1]:null};
+function renderOrig(){const t=S.text,sp=S.sp.filter(s=>s.t==="u"||S.conf.some(c=>c.quote===s.q)).sort((a,b)=>a.s-b.s);let h="",p=0;for(const s of sp){if(s.s<p)continue;const cf=S.conf.find(c=>c.quote===s.q);h+=esc(t.slice(p,s.s))+'<mark class="'+(s.t==="c"&&cf&&cf.neg?"c x":s.t)+'" tabindex="0" role="button" data-q="'+esc(s.q)+'" title="Jump to this item">'+esc(t.slice(s.s,s.e))+"</mark>";p=s.e}$("orig").innerHTML=h+esc(t.slice(p))}
+function renderChips(){const bl=S.mis.filter(m=>m.sev==="Blocker").length+S.unc.filter(u=>u.sev==="Blocker").length,confirmed=S.conf.filter(c=>!c.neg).length,excluded=S.conf.filter(c=>c.neg).length;$("chips").innerHTML='<span class="ch c">'+confirmed+' confirmed</span><span class="ch u">'+S.unc.length+' unclear</span><span class="ch m">'+S.mis.length+' missing</span><span class="ch b">'+bl+' blockers</span>'+(excluded?'<span class="ch n">'+excluded+' excluded</span>':"")+(S.na.length?'<span class="ch n">'+S.na.length+' not applicable</span>':"")+'<div class="q">Type: '+KN[S.kind]+(S.sel==="auto"?" (auto-detected)":" (selected by you)")+(S.rej?" · "+S.rej+" item(s) rejected: no verifiable quote":"")+"</div>"}
+const KT={stated:["s","Client stated"],commitment:["s","Client committed"],excluded:["x","Excluded by client"],user:["n","Added by developer · quote verified"]};
+function renderConf(){const rows=S.conf.map((c,i)=>({c,i,ev:evid(c.quote,S.text)}));$("conf").innerHTML=S.conf.length?rows.map(({c,i,ev})=>'<div class="it" data-q="'+esc(c.quote)+'"><div class="rw"><input class="cf" data-i="'+i+'" value="'+esc(c.label)+'" aria-label="Confirmed requirement"><button class="gh sm" data-act="rmconf" data-i="'+i+'">Remove</button></div><div class="q"><span class="tag '+KT[c.kind][0]+'">'+KT[c.kind][1]+'</span> Source quote: “'+esc(c.quote)+'” '+(ev==="exact"?'<span class="ok">✔ Exact match in original</span>':ev==="normalised"?'<span class="ok">✔ Match after case/spacing normalisation</span>':'<span class="bad">✖ Not found in original</span>')+'</div></div>').join(""):'<p class="q">Nothing was stated explicitly and verifiably, so everything is unclear or missing. Ask the questions below.</p>'}
+function renderUnc(){$("unc").innerHTML=S.unc.length?S.unc.map(u=>'<div class="it" data-q="'+esc(u.quote)+'"><b>“'+esc(u.quote)+'”</b><span class="bg '+(u.sev==="Blocker"?"b":"a")+'">'+u.sev+'</span>'+(u.ctype?'<span class="tag t">'+(u.ctype==="possible"?"Client capability · possible commitment · needs confirmation":"Unclear commitment · to be confirmed")+'</span>':"")+'<div class="q">Why unclear: '+esc(u.why)+'</div><div class="q">Ask: '+esc(u.q)+"</div></div>").join(""):'<p class="q">No vague or uncertain wording found.</p>'}
+function renderMis(){const nal=S.na.map(k=>({k,l:lbl(k)})).filter(x=>x.l),ex=S.conf.filter(c=>c.neg);$("mis").innerHTML=(S.mis.length?S.mis.map(m=>'<div class="it"><b>'+esc(m.label)+'</b><span class="bg '+(m.sev==="Blocker"?"b":"a")+'">'+m.sev+'</span><div class="why">Why it matters: '+esc(m.why)+'</div><div class="q">Ask: '+esc(m.q)+'</div><div class="row"><button class="gh sm" data-act="na" data-k="'+m.key+'">Not applicable</button></div></div>').join(""):'<p class="q">No open decisions.</p>')+(ex.length?'<p class="q"><span class="tag x">Excluded by client</span> not asked about, because the client ruled it out: '+ex.map(c=>esc(c.label.replace(/^Not required: /,""))).join("; ")+'</p>':"")+(nal.length?'<p class="q"><span class="bg n">Not applicable</span> excluded from questions and the brief:</p>'+nal.map(x=>'<div class="q">'+esc(x.l)+' <button class="gh sm" data-act="restore" data-k="'+x.k+'">Restore</button></div>').join(""):"")}
+function renderAsm(){const a=S.mis.filter(m=>m.asm);$("asm").innerHTML=(a.length||S.sugg.length)?a.map(m=>'<div class="it"><b>'+esc(m.label)+':</b> '+esc(m.asm)+' <span class="tag t">Unconfirmed · requires client approval</span></div>').join("")+S.sugg.map((x,i)=>'<div class="it"><div class="rw"><span style="flex:1">'+esc(x.t)+' <span class="tag n">Added by developer · Unconfirmed · requires client approval</span></span><button class="gh sm" data-act="rmsug" data-i="'+i+'">Remove</button></div></div>').join(""):'<p class="q">No assumptions at the moment.</p>'}
+const DT={stated:["s","Stated by client"],commit:["s","Client commitment"],tbc:["t","Proposed · To be confirmed"],user:["n","Added by developer · To be confirmed"]};
+function renderDel(){$("del").innerHTML=S.del.map((d,i)=>'<div class="dl"><input type="checkbox" class="dk" data-i="'+i+'"'+(d.done?" checked":"")+' aria-label="Done"><input class="dt" data-i="'+i+'" value="'+esc(d.t)+'" aria-label="Deliverable"><span class="tag '+DT[d.st][0]+'">'+DT[d.st][1]+'</span><button class="gh sm" data-act="rmdel" data-i="'+i+'">Remove</button></div>').join("")||'<p class="q">No deliverables yet.</p>';
+$("delr").innerHTML=S.delRemoved.length?'<p class="q">Removed standard deliverables (they will not come back unless you restore them):</p>'+S.delRemoved.map((r,i)=>'<div class="q">'+esc(r.t)+' <button class="gh sm" data-act="rsdel" data-i="'+i+'">Restore</button></div>').join(""):""}
+function briefMd(){const bl=[...S.unc.filter(u=>u.sev==="Blocker"&&!u.ctype).map(u=>"Clarify “"+u.quote+"”: "+u.why),...S.mis.filter(m=>m.sev==="Blocker").map(m=>m.label+": "+m.why)],as=S.mis.filter(m=>m.asm),L=[],nal=S.na.map(lbl).filter(Boolean),ex=S.conf.filter(c=>c.neg),tc=KN[S.kind]+(S.sel==="auto"?" (auto-detected)":" (selected by developer)");
+const none=a=>a.length?a:["- None"],st=S.conf.filter(c=>!c.neg&&c.kind!=="commitment"),info=S.conf.filter(c=>["biz","loc","aud"].includes(c.key)&&!c.neg),goal=S.conf.filter(c=>c.key==="goal"&&!c.neg),cm=S.conf.filter(c=>c.kind==="commitment"),pc=S.unc.filter(u=>u.ctype),un=S.unc.filter(u=>!u.ctype),tg=c=>c.kind==="user"?"[added by developer, quote verified]":"[client stated]";
+const todo=[...un.map(u=>"“"+u.quote+"”"),...pc.map(u=>u.label),...S.mis.map(m=>m.label)];
+L.push("# "+KN[S.kind]+" project brief","_Draft by ScopeSpark (rule-based analysis, no AI model). Unresolved items are marked [To be confirmed]. Assumptions are unconfirmed and not agreed scope._","",
+"## 1. Project overview","- Project: "+KN[S.kind]+" ("+S.conf.filter(c=>!c.neg).length+" confirmed, "+S.conf.filter(c=>c.neg).length+" excluded, "+S.unc.length+" unclear, "+S.mis.length+" missing, "+bl.length+" blockers)","","## 2. Project type","- "+tc,"",
+"## 3. Business information",...none(info.map(c=>"- "+c.label+" — source: “"+c.quote+"” "+tg(c))),"","## 4. Objective",...none(goal.map(c=>"- "+c.label.replace(/^Objective: /,"")+" — source: “"+c.quote+"” "+tg(c))),"",
+"## 5. Original client request",...S.text.trim().split("\n").map(l=>"> "+l),"",
+"## 6. Confirmed requirements (each quote checked against the original request)",...none(st.filter(c=>!["biz","loc","aud","goal"].includes(c.key)).map(c=>"- "+c.label+" — source: “"+c.quote+"” "+tg(c)+" (verified)")),"",
+"## 7. Client commitments",...none([...cm.map(c=>"- "+c.label.replace(/^Client commitment: /,"")+" — source: “"+c.quote+"” [client committed]"),...pc.map(u=>"- "+u.label.replace(/^[^:]*: /,"")+" — source: “"+u.quote+"” ["+(u.ctype==="possible"?"possible commitment — needs confirmation":"unclear commitment — to be confirmed")+"]")]),"",
+"## 8. Unclear requirements",...none(un.map(u=>"- “"+u.quote+"” — "+u.why+" Clarify: "+u.q+" ["+u.sev+"] [To be confirmed]")),"",
+"## 9. Missing decisions",...none(S.mis.map(m=>"- "+m.label+" — "+m.sev+" — why it matters: "+m.why+" [To be confirmed]")),"",
+"## 10. Critical blockers",...none(bl.map(x=>"- "+x)),"",
+"## 11. Assumptions requiring approval (unconfirmed, requires client approval)",...none([...as.map(m=>"- "+m.label+": "+m.asm+" [unconfirmed]"),...S.sugg.map(x=>"- "+x.t+" [added by developer, unconfirmed]")]),"",
+"## 12. Excluded requirements",...none(ex.map(c=>"- "+c.label.replace(/^Not required: /,"")+" — source: “"+c.quote+"” [excluded by client]")),"",
+"## 13. Not applicable decisions",...none(nal.map(x=>"- "+x)),"",
+"## 14. Deliverables checklist",...none(S.del.map(d=>"- ["+(d.done?"x":" ")+"] "+d.t+" — "+({stated:"stated by client",commit:"client commitment",tbc:"proposed [To be confirmed]",user:"added by developer [To be confirmed]"})[d.st])),"",
+"## 15. Questions for the client",...(getQ().length?getQ().map((q,i)=>(i+1)+". "+q):["- None"]),"",
+"## 16. Scope boundaries","- In scope (stated by client): "+(st.filter(c=>c.key==="type"||c.key==="feat"||c.key==="integ").map(c=>c.label.replace(/^[^:]*: /,"")).join("; ")||"nothing confirmed yet"),"- Out of scope (excluded by client): "+(ex.map(c=>c.label.replace(/^Not required: /,"")).join("; ")||"nothing stated"),"- Not agreed until the client approves: assumptions, proposed deliverables and possible commitments.","",
+"## 17. Items still to be confirmed",...none(todo.map(x=>"- "+x)),"");return L.join("\n")}
+function mail(){if(!S||S.mdirty)return;const q=getQ(),bl=q.filter(x=>S.qsev[x]==="Blocker"),ot=q.filter(x=>S.qsev[x]!=="Blocker"),n=$("me").value.trim()||"[Your name]";let i=0;const fmt=a=>a.map(x=>(++i)+". "+x).join("\n");
+$("email").value="Hi,\n\nThank you for sending your project request. To avoid guessing and to give you an accurate plan, I need to clarify a few points before I start.\n\n"+(bl.length?"Needed before I can start:\n"+fmt(bl)+"\n\n":"")+(ot.length?(bl.length?"Also helpful to confirm:\n":"Helpful to confirm:\n")+fmt(ot)+"\n\n":"")+(q.length?"":"(No questions yet)\n\n")+"Please reply with your answers, or confirm any point you are already happy with. Once I have them, I will send you a clear project brief to review and approve.\n\nBest regards,\n"+n}
+function qnote(){const q=getQ(),au=q.filter(x=>S.prevAuto.includes(x)).length;$("qn").textContent=au+" auto-generated · "+(q.length-au)+" written or edited by you. Your own wording is kept when the analysis changes.";}
+function refresh(){if(!S)return;if(!S.dirty)$("brief").value=briefMd();mail();$("bn").hidden=!S.dirty;$("en").hidden=!S.mdirty;qnote();save()}
+function update(){sync();renderOrig();renderChips();renderConf();renderUnc();renderMis();renderAsm();renderDel();refresh()}
+function show(){topicOpts();if(!S.subManual||!$("sub").value)$("sub").value="A few questions about your "+KN[S.kind].toLowerCase()+" project";update();$("out").hidden=false}
+function save(){if(!S)return;clearTimeout(window.sv);window.sv=setTimeout(()=>{try{localStorage.setItem(SK,JSON.stringify({v:2,req:$("req").value,type:$("type").value,S,qs:$("qs").value,email:$("email").value,sub:$("sub").value,me:$("me").value,brief:$("brief").value}));storOK=true;$("drf").hidden=false}catch(e){storOK=false}},400)}
+function restore(){try{const d=JSON.parse(localStorage.getItem(SK)||"null");if(!d||d.v!==2||!d.S||!d.S.text)return;S=d.S;if(typeof S.subManual!=="boolean")S.subManual=!!(d.sub&&d.sub!=="A few questions about your "+KN[S.kind].toLowerCase()+" project");$("req").value=d.req;$("type").value=d.type;count();topicOpts();renderOrig();renderChips();renderConf();renderUnc();renderMis();renderAsm();renderDel();$("qs").value=d.qs;$("email").value=d.email;$("sub").value=d.sub;$("me").value=d.me;$("brief").value=d.brief;$("bn").hidden=!S.dirty;$("en").hidden=!S.mdirty;qnote();$("out").hidden=false;$("drf").hidden=false}catch(e){S=null}}
+const delDraft=()=>{try{localStorage.removeItem(SK)}catch(e){}$("drf").hidden=true};
+function jsonOut(){const cm=S.conf.filter(c=>c.kind==="commitment"),pc=S.unc.filter(u=>u.ctype),exs=S.conf.filter(c=>c.neg);return{project:{name:KN[S.kind]+" project brief",team:"NeuroForge",tool:"ScopeSpark (rule-based analysis, no AI model)",projectType:KN[S.kind],projectTypeSource:S.sel==="auto"?"auto-detected":"selected by user",briefEditedManually:S.dirty,exportedAt:new Date().toISOString()},originalRequest:S.text,
+confirmed:S.conf.filter(c=>!c.neg).map(c=>({requirement:c.label,type:c.kind,evidence:{quote:c.quote,verification:evid(c.quote,S.text)==="exact"?"verified: exact substring match":evid(c.quote,S.text)==="normalised"?"verified: match after case/whitespace normalisation":"NOT VERIFIED"},addedByUser:!!c.user})),
+clientCommitments:[...cm.map(c=>({item:c.label.replace(/^Client commitment: /,""),certainty:"firm",quote:c.quote})),...pc.map(u=>({item:u.label.replace(/^[^:]*: /,""),certainty:u.ctype,quote:u.quote}))],
+unclear:S.unc.filter(u=>!u.ctype).map(u=>({phrase:u.quote,reason:u.why,clarificationQuestion:u.q,priority:u.sev})),
+missing:S.mis.map(m=>({decision:m.label,priority:m.sev,reason:m.why,question:m.q,assumption:m.asm?{text:m.asm,status:"unconfirmed, requires client approval"}:null})),
+assumptions:[...S.mis.filter(m=>m.asm).map(m=>({item:m.label,assumption:m.asm,source:"suggested by ScopeSpark",status:"unconfirmed, requires client approval"})),...S.sugg.map(x=>({item:x.t,assumption:x.t,source:"added by developer",status:"unconfirmed, requires client approval"}))],
+notApplicable:S.na.map(lbl).filter(Boolean),excludedRequirements:exs.map(c=>({requirement:c.label.replace(/^Not required: /,""),quote:c.quote,status:"excluded by client"})),
+deliverables:S.del.map(d=>({item:d.t,status:({stated:"stated by client",commit:"client commitment",tbc:"proposed, to be confirmed",user:"added by developer, to be confirmed"})[d.st],completed:!!d.done})),
+questionsForClient:getQ().map(q=>({question:q,priority:S.qsev[q]||"user-written or edited",origin:S.prevAuto.includes(q)?"auto-generated":"written or edited by user"})),
+draftEmail:{subject:$("sub").value,body:$("email").value},finalBrief:$("brief").value}}
+function validJson(o){const t=JSON.stringify(o,null,2),p=JSON.parse(t);for(const k of["project","originalRequest","confirmed","clientCommitments","unclear","missing","assumptions","notApplicable","excludedRequirements","deliverables","questionsForClient","draftEmail","finalBrief"])if(!(k in p))throw new Error("missing field "+k);return t}
+async function saveFile(name,data,mime){try{if(window.claude&&claude.use){const d=await claude.use("downloads");if(d){await d.save({filename:name,data});return true}}}catch(e){if(e&&e.code==="declined")return false}
+const b=data instanceof Blob?data:new Blob([data],{type:mime}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return true}
+const slug=()=>"scopespark-"+KN[S.kind].toLowerCase().replace(/[^a-z]+/g,"-")+"-brief";
+function pdfSafe(s){return String(s).replace(/[“”„]/g,'"').replace(/[‘’]/g,"'").replace(/₹/g,"Rs ").replace(/[—–]/g,"-").replace(/…/g,"...").replace(/[•·]/g,"-").replace(/→/g,"->").replace(/×/g,"x").replace(/✔/g,"").replace(/[^\x20-\x7E€£\n]/g,"?")}
+function makePdf(md){const{jsPDF}=window.jspdf,d=new jsPDF({unit:"pt",format:"a4"}),W=d.internal.pageSize.getWidth(),H=d.internal.pageSize.getHeight(),mx=50,tw=W-2*mx;let y=0;
+const band=()=>{d.setFillColor(17,24,39);d.rect(0,0,W,78,"F");d.setFillColor(245,179,1);d.roundedRect(mx,22,34,34,8,8,"F");d.setDrawColor(17,24,39);d.setLineWidth(2);d.circle(mx+17,39,8,"S");d.line(mx+17,26,mx+17,31);d.line(mx+17,47,mx+17,52);d.line(mx+4,39,mx+9,39);d.line(mx+25,39,mx+30,39);d.setTextColor(255,255,255);d.setFont("helvetica","bold");d.setFontSize(20);d.text("ScopeSpark",mx+46,36);d.setFont("helvetica","normal");d.setFontSize(10);d.setTextColor(200,208,218);d.text("Project brief | Team NeuroForge | rule-based analysis",mx+46,52);y=108};
+const ensure=h=>{if(y+h>H-56){d.addPage();y=56}};band();
+for(const raw of md.split("\n")){const l=pdfSafe(raw);
+if(l.startsWith("# ")){d.setFont("helvetica","bold");d.setFontSize(18);d.setTextColor(17,24,39);for(const ln of d.splitTextToSize(l.slice(2),tw)){ensure(26);d.text(ln,mx,y);y+=24}y+=2}
+else if(l.startsWith("## ")){d.setFont("helvetica","bold");d.setFontSize(12.5);d.setTextColor(17,24,39);const ls=d.splitTextToSize(l.slice(3),tw-12);ensure(20*ls.length+22);y+=10;d.setFillColor(245,179,1);d.rect(mx,y-12,4,16+(ls.length-1)*15,"F");for(const ln of ls){d.text(ln,mx+10,y);y+=15}y+=5}
+else if(!l.trim()){y+=4}
+else{let txt=l,ind=0,it=false;d.setFontSize(10);d.setTextColor(40,48,60);
+if(l.startsWith("> ")){txt=l.slice(2);ind=12;it=true;d.setTextColor(90,100,115)}else if(/^_.*_$/.test(l)){txt=l.slice(1,-1);it=true;d.setTextColor(90,100,115)}else if(l.startsWith("- ")){txt="- "+l.slice(2).replace(/^\[x\]/,"[done]");ind=6}else if(/^\d+\. /.test(l))ind=6;
+d.setFont("helvetica",it?"italic":"normal");for(const ln of d.splitTextToSize(txt,tw-ind)){ensure(15);d.text(ln,mx+ind,y);y+=14.5}y+=2}}
+const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont("helvetica","normal");d.setFontSize(8.5);d.setTextColor(120,128,140);d.text("Generated by ScopeSpark. Items marked [To be confirmed] are not agreed by the client.",mx,H-28);d.text("Page "+i+" of "+n,W-mx,H-28,{align:"right"})}
+return d.output("blob")}
+async function doExport(kind){if(!S){say("xm","Analyze a request first.",1);return}say("xm","");try{if(kind==="md"){if(await saveFile(slug()+".md",$("brief").value,"text/markdown")){say("xm","Markdown exported: it matches the brief shown above.");toast("Markdown exported")}}
+else if(kind==="json"){const t=validJson(jsonOut());if(await saveFile(slug()+".json",t,"application/json")){say("xm","JSON validated and exported with your latest edits.");toast("JSON exported")}}
+else{if(!window.jspdf){say("xm","The PDF library could not load (check your internet connection and try again). Markdown and JSON export still work.",1);return}const b=$("xpdf");b.disabled=true;b.textContent="Preparing PDF…";await new Promise(r=>setTimeout(r,60));try{if(await saveFile(slug()+".pdf",makePdf($("brief").value),"application/pdf")){say("xm","PDF exported: it matches the brief shown above.");toast("PDF exported")}}finally{b.disabled=false;b.textContent="Download PDF"}}}
+catch(e){say("xm","Export failed: "+(e&&e.message||e)+". If nothing downloaded here, open the GitHub Pages version in a browser.",1)}}
+function copyText(t,btn){const L=btn.dataset.l||(btn.dataset.l=btn.textContent);const done=ok=>{btn.textContent=ok?"Copied ✔":"Copy failed";say("cpm",ok?"Copied to clipboard.":"Could not copy: select the text and copy manually.",!ok);toast(ok?"Copied to clipboard":"Copy failed: select and copy manually");setTimeout(()=>{btn.textContent=L;say("cpm","")},1800)};
+const fb=()=>{const e=document.createElement("textarea");e.value=t;document.body.appendChild(e);e.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}e.remove();done(ok)};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>done(true),fb);else fb()}
+function valid(t){if(t.trim().length<8||t.trim().split(/\s+/).length<2){say("msg","Please paste a project request (at least a few words).",1);return false}if(!/[a-z]{3}/i.test(t)){say("msg","That does not look like a project request. Please paste the client’s message in words.",1);return false}say("msg","");return true}
+async function run(){const t=$("req").value.slice(0,MAXLEN),sel=$("type").value;if(!valid(t))return;let prev=null;
+if(S&&S.touched&&(S.text!==t||S.sel!==sel)){const c=await ask("You have edits that could be lost","Keep my edits: your edited wording, removed items, not-applicable choices, added assumptions, deliverables (including removals and ticks), questions, email and brief edits are kept where they still apply (items you added are dropped only if their quote is no longer in the request). Replace everything: all edits are discarded.",[{t:"Re-analyze, keep my edits",v:"keep",p:1},{t:"Replace everything",v:"replace"},{t:"Cancel",v:"cancel"}]);if(c==="cancel")return;if(c==="keep")prev=S}
+else if(S&&S.text===t&&S.sel===sel)prev=S;
+const b=$("go");b.disabled=true;b.innerHTML='<span class="sp"></span> Analyzing…';await new Promise(r=>setTimeout(r,350));
+try{const dr=build(t,sel,prev);show();$("out").scrollIntoView({behavior:"smooth"});if(dr)toast(dr+" item(s) you added were dropped: their quote is not in the new request");else if(prev)toast("Re-analyzed. Your edits were kept.")}catch(e){say("msg","Something went wrong while analyzing: "+e.message,1)}b.disabled=false;b.textContent="Analyze request"}
+function live(){const t=$("req").value.slice(0,MAXLEN);if(!valid(t))return;build(t,$("type").value,S);show()}
+const count=()=>{const n=$("req").value.length;$("cn").textContent=n+" / "+MAXLEN+(n>=MAXLEN?" (limit reached)":"")};
+const touch=()=>{S.touched=true};
+document.addEventListener("input",e=>{const el=e.target;if(el.id==="req"){count();if($("live").checked){clearTimeout(window.lt);window.lt=setTimeout(live,450)}return}if(!S)return;
+if(el.classList.contains("cf")){const c=S.conf[+el.dataset.i];c.label=el.value;if(!c.user)S.edits[c.fid]=el.value;touch();refresh()}
+else if(el.classList.contains("dt")){const d=S.del[+el.dataset.i];d.t=el.value;d.touched=true;touch();refresh()}
+else if(el.id==="qs"){S.qManual=true;touch();refresh()}else if(el.id==="brief"){S.dirty=true;touch();refresh()}else if(el.id==="email"){S.mdirty=true;touch();refresh()}else if(el.id==="me"||el.id==="sub"){if(el.id==="sub")S.subManual=true;touch();mail();save()}});
+document.addEventListener("change",e=>{if(S&&e.target.classList.contains("dk")){const d=S.del[+e.target.dataset.i];d.done=e.target.checked;d.touched=true;touch();refresh()}});
+document.addEventListener("click",e=>{const m=e.target.closest("#orig mark");if(m)return jump(m);const b=e.target.closest("[data-act]");if(!b||!S)return;const a=b.dataset.act,i=+b.dataset.i,k=b.dataset.k;touch();
+if(a==="rmconf"){const c=S.conf[i];if(!c.user)S.removed[c.fid]=1;S.conf.splice(i,1);update();toast("Requirement removed; analysis updated")}
+else if(a==="na"){S.na.push(k);update();toast("Marked not applicable; questions and brief updated")}
+else if(a==="restore"){S.na=S.na.filter(x=>x!==k);update();toast("Decision restored")}
+else if(a==="rmdel"){const d=S.del[i];if(d.st!=="user")S.delRemoved.push({key:(d.orig||d.t).toLowerCase(),t:d.orig||d.t});S.del.splice(i,1);update();toast("Deliverable removed")}
+else if(a==="rsdel"){S.delRemoved.splice(i,1);update();toast("Deliverable restored")}
+else if(a==="rmsug"){S.sugg.splice(i,1);update()}});
+document.addEventListener("keydown",e=>{const m=e.target.closest&&e.target.closest("#orig mark");if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();jump(m)}});
+function jump(m){const c=m.classList.contains("c")?"conf":"unc",el=[...document.querySelectorAll("#"+c+" .it")].find(x=>x.dataset.q===m.dataset.q);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("fl");void el.offsetWidth;el.classList.add("fl")}}
+$("ac-b").onclick=()=>{if(!S)return;const l=$("ac-l").value.trim(),q=$("ac-q").value.trim(),tp=$("ac-t").value;if(!l||!q){say("ac-m","Enter both the requirement and the exact quote from the request.",1);return}
+const ev=evid(q,S.text);if(!ev){say("ac-m","That quote was not found in the original request, so it cannot be added as confirmed. Copy it exactly from the request, or add it as a suggestion under Assumptions.",1);return}
+const fid="user|"+l.toLowerCase();if(S.conf.some(c=>c.fid===fid)){say("ac-m","That requirement is already listed.",1);return}
+const c={fid,key:"user",label:l,quote:q,topics:tp?[tp]:[],neg:false,ecom:tp==="pay"||tp==="cat",booking:false,kind:"user",user:true,ev};S.conf.push(c);addSpan(c);touch();$("ac-l").value="";$("ac-q").value="";say("ac-m","Added: quote verified.");update();toast("Added; missing decisions and questions recalculated")};
+$("as-b").onclick=()=>{if(!S)return;const t=$("as-t").value.trim();if(!t)return;S.sugg.push({t});touch();$("as-t").value="";update()};
+$("ad-b").onclick=()=>{if(!S)return;const t=$("ad-t").value.trim();if(!t)return;S.del.push({t,st:"user",done:false});touch();$("ad-t").value="";update()};
+$("go").onclick=run;
+$("clr").onclick=async()=>{if(S&&S.touched&&await ask("Clear everything?","This removes your request, analysis and all edits, and the draft saved in this browser.",[{t:"Clear everything",v:"y",p:1},{t:"Cancel",v:"cancel"}])==="cancel")return;$("req").value="";$("type").value="auto";$("sample").value="";S=null;$("out").hidden=true;say("msg","");say("xm","");delDraft();count();$("req").focus()};
+$("sample").onchange=e=>{const v=e.target.value;if(!v)return;$("req").value=EX[v];$("type").value="auto";count();run()};
+$("type").onchange=()=>{if(S&&$("req").value.slice(0,MAXLEN)===S.text){build(S.text,$("type").value,S);show();toast("Project type changed; analysis updated")}};
+$("rg").onclick=async()=>{if(!S)return;if(await ask("Replace your brief edits?","The brief will be regenerated from the current analysis. Your manual text in the brief will be lost.",[{t:"Regenerate brief",v:"y",p:1},{t:"Cancel",v:"cancel"}])==="cancel")return;S.dirty=false;refresh();toast("Brief regenerated")};
+$("re").onclick=async()=>{if(!S)return;if(await ask("Replace your email edits?","The email will be regenerated from the current questions. Your manual changes to the email will be lost.",[{t:"Regenerate email",v:"y",p:1},{t:"Cancel",v:"cancel"}])==="cancel")return;S.mdirty=false;mail();refresh();toast("Email regenerated")};
+$("rq").onclick=async()=>{if(!S)return;if(S.qManual&&await ask("Replace your question edits?","All questions will be regenerated. Your edited, added or removed questions will be lost.",[{t:"Regenerate questions",v:"y",p:1},{t:"Cancel",v:"cancel"}])==="cancel")return;S.qManual=false;update();toast("Questions regenerated")};
+$("drfc").onclick=()=>{delDraft();toast("Saved draft deleted from this browser")};
+document.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{if(!S)return;const k=b.dataset.cp;copyText(k==="email"?"Subject: "+$("sub").value+"\n\n"+$("email").value:$(k).value,b)});
+$("xmd").onclick=()=>doExport("md");$("xjson").onclick=()=>doExport("json");$("xpdf").onclick=()=>doExport("pdf");
+window.addEventListener("beforeunload",e=>{if(S&&S.touched&&!storOK){e.preventDefault();e.returnValue=""}});
+function mk(t){document.querySelectorAll("[data-th]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.th===t))}
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);mk(t)}setTheme("light");
+document.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>setTheme(b.dataset.th));count();restore();
+</script>
+<footer class="ft"><div>Built by Bhuvaneshwari M, team NeuroForge, for CodeAstra India 2026. Your text stays in your browser.</div></footer></body></html>
